@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Avalie nossa sala!</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e1f1ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 80px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .stars {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .star {
+      font-size: 50px;
+      color: #ccc;
+      transition: transform 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .star:hover {
+      transform: scale(1.2);
+    }
+
+    .star.selected {
+      color: gold;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>O que achou do nosso projeto? ⭐</h2>
+
+  <div class="stars" id="star-container">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star" data-value="5">★</span>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    const stars = document.querySelectorAll('.star');
+    const result = document.getElementById('result');
+
+    let currentRating = 0;
+
+    stars.forEach(star => {
+      star.addEventListener('mouseover', () => {
+        const val = parseInt(star.getAttribute('data-value'));
+        highlightStars(val);
+      });
+
+      star.addEventListener('mouseout', () => {
+        highlightStars(currentRating);
+      });
+
+      star.addEventListener('click', () => {
+        currentRating = parseInt(star.getAttribute('data-value'));
+        result.innerText = `Você avaliou com ${currentRating} estrela(s). Nossa sala agradece! 🌟`;
+        highlightStars(currentRating);
+        // Aqui você pode enviar a nota para o backend, se quiser salvar
+      });
+    });
+
+    function highlightStars(rating) {
+      stars.forEach(star => {
+        const val = parseInt(star.getAttribute('data-value'));
+        if (val <= rating) {
+          star.classList.add('selected');
+        } else {
+          star.classList.remove('selected');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
